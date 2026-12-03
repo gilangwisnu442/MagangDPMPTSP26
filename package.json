@@ -1,0 +1,19 @@
+{
+  "name": "magang-dpmptsp-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "neon dev",
+    "deploy": "neon deploy --env .env"
+  },
+  "dependencies": {
+    "@neon/functions": "latest",
+    "hono": "^4.6.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@neon/config": "latest",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.6.0"
+  }
+}

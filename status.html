@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Status Magang - DPMPTSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Beranda">
+      <img class="logo-img" data-logo-instansi src="assets/logo-dpmptsp.png" alt="Logo DPMPTSP" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="logo" style="display:none">D</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+    <ul id="menu">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="index.html#alur">Alur</a></li>
+      <li><a href="index.html#syarat">Persyaratan</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="status.html" class="aktif">Cek Status</a></li>
+      <li><a href="daftar.html" class="cta">Daftar Magang</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" style="padding:56px 0 64px">
+  <div class="wrap">
+    <h1 style="font-size:clamp(26px,4vw,40px)">CEK STATUS <span>MAGANG</span></h1>
+    <p style="margin:12px auto 0;font-size:15.5px">Pantau proses verifikasi berkas, unggah perbaikan dokumen, serta unduh Sertifikat dan Surat Keterangan Selesai Magang.</p>
+  </div>
+</section>
+
+<main class="halaman" style="padding-top:32px">
+  <div class="wrap" style="max-width:780px">
+
+    <div class="panel">
+      <div class="panel-kepala"><h2>Masukkan Kode Pendaftaran</h2><p>Gunakan kode pendaftaran yang Anda salin setelah mengirim formulir.</p></div>
+      <div class="panel-isi">
+        <form id="form-kode" style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="kode" placeholder="Contoh: MGN-2612-AB3XK" style="flex:1;min-width:220px;text-transform:uppercase;letter-spacing:1px;font-weight:700" autocomplete="off">
+          <button class="btn btn-merah" type="submit" id="cari">Cek Status</button>
+        </form>
+        <div id="galat" class="alert alert-err hidden" style="margin-top:14px"></div>
+
+        <!-- PEMULIHAN KODE PENDAFTARAN MANDIRI -->
+        <div class="lupa-kode-wrap">
+          <button type="button" class="lupa-kode-toggle" id="toggle-lupa-kode">Lupa menyalin kode pendaftaran? Pulihkan kode secara mandiri di sini</button>
+          <div class="lupa-kode-panel hidden" id="panel-lupa-kode">
+            <p style="font-size:13.5px;color:var(--teks);margin-bottom:10px">Masukkan <b>Email Aktif</b> dan <b>NIM / NIS</b> yang digunakan saat mendaftar untuk menampilkan kembali kode pendaftaran Anda tanpa perlu menghubungi admin.</p>
+            <form id="form-pulihkan" class="baris" style="align-items:end">
+              <div class="field" style="margin-bottom:0">
+                <label>Email Terdaftar</label>
+                <input type="email" id="pulih-email" placeholder="nama@email.com" required>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>NIM / NIS Terdaftar</label>
+                <input type="text" id="pulih-nim" placeholder="Masukkan NIM / NIS" required>
+              </div>
+              <div style="grid-column:1/-1;margin-top:4px">
+                <button type="submit" class="btn btn-kuning btn-kecil" id="btn-pulihkan">Temukan Kode Pendaftaran</button>
+              </div>
+            </form>
+            <div id="pulih-hasil" class="hidden" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="hasil" style="margin-top:22px">
+      <div class="panel-isi">
+        <div class="bukti-kop only-print" style="margin-bottom:16px">
+          <img data-logo-instansi src="assets/logo-dpmptsp.png" alt="Logo DPMPTSP" onerror="this.style.display='none'">
+          <div>
+            <strong data-nama-instansi>DPMPTSP Kabupaten Banyumas</strong>
+            <span>Bukti Pendaftaran &amp; Ringkasan Status Magang</span>
+            <small>Jl. Jend. Soedirman No. 540, Tipar, Purwanegara, Kec. Purwokerto Timur, Kab. Banyumas 53116</small>
+          </div>
+        </div>
+        <div class="hasil-status">
+          <small style="color:var(--abu);font-weight:700">KODE <span id="h-kode"></span></small>
+          <div class="besar" id="h-badge"></div>
+          <p id="h-arti" style="color:var(--abu);max-width:540px;margin:6px auto 0"></p>
+          <div class="no-print" style="margin-top:14px">
+            <button type="button" class="btn btn-hijau btn-kecil" id="cetak-bukti-status">Cetak / Unduh Bukti Pendaftaran (PDF)</button>
+          </div>
+        </div>
+
+        <!-- DOKUMEN KELULUSAN (SERTIFIKAT & SURAT KETERANGAN SELESAI MAGANG) -->
+        <div id="blok-kelulusan" class="kelulusan-box hidden">
+          <h3>Sertifikat &amp; Surat Keterangan Keluar Magang</h3>
+          <p style="font-size:13.5px;margin-bottom:12px;color:#1d4725">Dokumen telah diunggah oleh admin. Anda dapat langsung membuka pratinjau dokumen atau mengunduhnya.</p>
+          <ul class="dok-list" id="h-kelulusan"></ul>
+        </div>
+
+        <div id="blok-perbaikan" class="kotak-perbaikan hidden">
+          <h3>Admin meminta perbaikan</h3>
+          <p style="font-size:14px;margin-bottom:12px">Unggah dokumen yang diperbaiki (maks. <span data-maks-mb>10</span> MB per file) lalu kirim.</p>
+          <form id="form-perbaikan" novalidate>
+            <div class="field"><label>Jenis dokumen yang diperbarui</label><select id="p-jenis"></select></div>
+            <div class="field"><label>File baru</label><input type="file" id="p-file" accept=".pdf,.jpg,.jpeg,.png"></div>
+            <div class="field"><label>Pesan untuk admin (opsional)</label><textarea id="p-pesan" placeholder="Contoh: Surat pengantar sudah ditandatangani, mohon dicek kembali."></textarea></div>
+            <div id="p-galat" class="alert alert-err hidden"></div>
+            <button class="btn btn-hijau" type="submit" id="p-kirim">Kirim Perbaikan</button>
+          </form>
+        </div>
+
+        <h3 class="sub">Ringkasan Pendaftaran</h3>
+        <dl class="ringkas" id="h-ringkas"></dl>
+
+        <h3 class="sub">Dokumen Terkirim</h3>
+        <ul class="dok-list" id="h-dok"></ul>
+
+        <h3 class="sub">Riwayat Pesan</h3>
+        <ul class="timeline" id="h-pesan"></ul>
+      </div>
+    </div>
+
+    <div class="kontak-box" id="blok-kontak">
+      <div>
+        <h3>Kontak Person Konfirmasi Magang</h3>
+        <p id="teks-kontak">Hubungi koordinator magang untuk konfirmasi berkas dan penjadwalan.</p>
+      </div>
+      <a class="btn btn-hijau btn-kecil" id="btn-wa-kontak" href="#" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+
+<!-- PRATINJAU DOKUMEN LANGSUNG -->
+<div class="modal hidden" id="modal-dokumen" style="z-index:120">
+  <div class="modal-isi" style="width:min(960px,100%)">
+    <div class="modal-kepala">
+      <h3 id="md-judul">Pratinjau Dokumen</h3>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <a id="md-unduh" href="#" download class="btn btn-hijau btn-kecil">Unduh</a>
+        <a id="md-tab-baru" href="#" target="_blank" rel="noopener" class="btn btn-kuning btn-kecil">Buka di Tab Baru</a>
+        <button class="tutup" id="md-tutup" aria-label="Tutup">&times;</button>
+      </div>
+    </div>
+    <div class="modal-badan" id="md-badan" style="padding:16px;background:#F3EEEE">
+      <div id="md-viewer" style="width:100%;height:74vh;background:#fff;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">&copy; 2026 <span data-nama-instansi></span> &middot; <a href="admin.html" style="opacity:.7">Login Admin</a></div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/status.js"></script>
+</body>
+</html>

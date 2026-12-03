@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magang DPMPTSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="logo">D</span>
+      <span>DPMPTSP<small data-nama-instansi>Magang</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul id="menu">
+      <li><a href="index.html" class="aktif">Beranda</a></li>
+      <li><a href="#alur">Alur</a></li>
+      <li><a href="#syarat">Persyaratan</a></li>
+      <li><a href="status.html">Cek Status</a></li>
+      <li><a href="daftar.html" class="cta">Daftar Magang</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>MAGANG <span>DPMPTSP</span><br><span data-nama-instansi style="font-size:.55em;color:#fff;letter-spacing:2px"></span></h1>
+    <p>Daftar magang secara online, kirim dokumen, dan pantau status pendaftaranmu kapan saja hanya dengan satu kode.</p>
+    <div class="aksi">
+      <a class="btn btn-kuning" href="status.html">🔎 Cek Status</a>
+      <a class="btn btn-garis" href="daftar.html">📝 Daftar Magang</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap grid">
+    <div class="stat"><b id="s-total">0</b><span>Total Pendaftar</span></div>
+    <div class="stat"><b id="s-menunggu">0</b><span>Menunggu Verifikasi</span></div>
+    <div class="stat"><b id="s-diterima">0</b><span>Diterima</span></div>
+    <div class="stat"><b id="s-magang">0</b><span>Sedang Magang</span></div>
+  </div>
+</section>
+
+<section class="blok" id="alur">
+  <div class="wrap">
+    <div class="judul"><h2>Alur Pendaftaran</h2><p>Empat langkah mudah, semua dilakukan online</p></div>
+    <div class="langkah">
+      <div class="kartu-langkah"><div class="no">1</div><h3>Pilih Jalur</h3><p>Daftar sebagai peserta <b>mandiri</b> atau <b>kelompok</b>.</p></div>
+      <div class="kartu-langkah"><div class="no">2</div><h3>Isi Data & Dokumen</h3><p>Lengkapi biodata dan unggah dokumen persyaratan.</p></div>
+      <div class="kartu-langkah"><div class="no">3</div><h3>Simpan Kode</h3><p>Setelah terkirim, kamu mendapat <b>kode pendaftaran</b> unik.</p></div>
+      <div class="kartu-langkah"><div class="no">4</div><h3>Pantau Status</h3><p>Cek status dengan kode: menunggu, diterima, ditolak, atau sedang magang.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="syarat" style="background:#fff">
+  <div class="wrap">
+    <div class="judul"><h2>Persyaratan Dokumen</h2><p>Siapkan berkas dalam bentuk PDF / JPG / PNG (maks. 5 MB per file)</p></div>
+    <div class="dua">
+      <div class="kotak hijau">
+        <h3>👤 Peserta Mandiri</h3>
+        <ul><li>Surat pengantar dari kampus / sekolah</li><li>Transkrip nilai / rapor terakhir</li><li>Pas foto formal</li></ul>
+      </div>
+      <div class="kotak merah">
+        <h3>👥 Peserta Kelompok</h3>
+        <ul><li>Surat pengantar kelompok dari kampus / sekolah</li><li>Daftar anggota (diisi langsung di formulir)</li><li>Fotokopi KTM / kartu pelajar seluruh anggota (gabung 1 PDF)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bawah">
+  <div class="wrap">
+    <h2>Siap magang di <span data-nama-instansi></span>?</h2>
+    <p style="margin-bottom:22px;opacity:.9">Pendaftaran hanya butuh beberapa menit.</p>
+    <a class="btn btn-kuning" href="daftar.html">Mulai Daftar</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 <span data-nama-instansi></span> · <a href="admin.html" style="opacity:.7">Login Admin</a></div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script>
+  API.statistik().then(function (s) {
+    document.getElementById("s-total").textContent = s.total;
+    document.getElementById("s-menunggu").textContent = s.menunggu;
+    document.getElementById("s-diterima").textContent = s.diterima;
+    document.getElementById("s-magang").textContent = s.magang;
+  }).catch(function () {});
+</script>
+</body>
+</html>

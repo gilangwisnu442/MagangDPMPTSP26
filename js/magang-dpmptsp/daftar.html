@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Magang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="logo">D</span><span>DPMPTSP<small data-nama-instansi>Magang</small></span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul id="menu">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="status.html">Cek Status</a></li>
+      <li><a href="daftar.html" class="cta">Daftar Magang</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="halaman">
+  <div class="wrap" style="max-width:860px">
+    <div id="demo-banner" class="alert alert-info hidden">⚙️ <b>Mode demo:</b> data hanya tersimpan di browser ini. Lihat README untuk menyambungkan ke Google Sheets.</div>
+
+    <!-- FORM -->
+    <div class="panel" id="panel-form">
+      <div class="panel-kepala"><h1>Formulir Pendaftaran Magang</h1><p>Isi data dengan benar. Tanda <b>*</b> wajib diisi.</p></div>
+      <div class="panel-isi">
+        <div class="tabs">
+          <button type="button" class="tab aktif" data-tipe="mandiri"><b>👤 Mandiri</b><span>Mendaftar seorang diri</span></button>
+          <button type="button" class="tab" data-tipe="kelompok"><b>👥 Kelompok</b><span>Mendaftar bersama beberapa anggota</span></button>
+        </div>
+
+        <div id="galat" class="alert alert-err hidden"></div>
+
+        <form id="form" novalidate>
+          <fieldset>
+            <legend id="leg-data">Data Pendaftar</legend>
+            <div class="baris">
+              <div class="field"><label>Nama Lengkap <span id="ket-ketua"></span><em>*</em></label><input type="text" name="nama" required></div>
+              <div class="field"><label>Asal Sekolah / Universitas <em>*</em></label><input type="text" name="instansi" required></div>
+            </div>
+            <div class="baris">
+              <div class="field"><label>Jurusan / Program Studi <em>*</em></label><input type="text" name="jurusan" required></div>
+              <div class="field"><label>NIM / NIS <em>*</em></label><input type="text" name="nim" required></div>
+            </div>
+            <div class="baris">
+              <div class="field"><label>Email Aktif <em>*</em></label><input type="email" name="email" required></div>
+              <div class="field"><label>No. WhatsApp <em>*</em></label><input type="tel" name="telp" required placeholder="08xxxxxxxxxx"></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="blok-anggota" class="hidden">
+            <legend>Anggota Kelompok <small style="font-weight:500;color:var(--abu)">(selain ketua)</small></legend>
+            <div id="daftar-anggota"></div>
+            <button type="button" class="btn btn-garis-merah btn-kecil" id="tambah-anggota">+ Tambah Anggota</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Rencana Magang</legend>
+            <div class="baris tiga">
+              <!-- <div class="field"><label>Bidang yang Diminati <em>*</em></label><select name="bidang" id="bidang" required></select></div> -->
+              <div class="field"><label>Tanggal Mulai <em>*</em></label><input type="date" name="tglMulai" required></div>
+              <div class="field"><label>Tanggal Selesai <em>*</em></label><input type="date" name="tglSelesai" required></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Dokumen Persyaratan</legend>
+            <p class="petunjuk" style="margin-bottom:12px">Format PDF / JPG / PNG, maksimal <span id="maks"></span> MB per file.</p>
+            <div id="daftar-berkas"></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-merah" id="kirim" style="width:100%">Kirim Pendaftaran</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SUKSES -->
+    <div class="panel hidden" id="panel-sukses">
+      <div class="panel-kepala"><h2>Pendaftaran Terkirim</h2></div>
+      <div class="kode-box">
+        <div class="centang">✓</div>
+        <h2 style="color:var(--hijau-tua)">Dokumen berhasil dikirim!</h2>
+        <p style="color:var(--abu)">Simpan kode pendaftaranmu di bawah ini:</p>
+        <div class="kode" id="kode-hasil">-</div><br>
+        <button class="btn btn-kuning btn-kecil" id="salin">📋 Salin Kode</button>
+        <div class="peringatan">⚠️ <b>Jangan sampai hilang.</b> Kode ini dipakai untuk mengecek status (menunggu verifikasi, diterima, ditolak, atau sedang magang) dan mengirim perbaikan dokumen bila diminta admin.</div>
+        <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-merah" id="ke-status" href="status.html">Cek Status Sekarang</a>
+          <a class="btn btn-abu" href="index.html">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 <span data-nama-instansi></span></div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/daftar.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Magang - DPMPTSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo-dpmptsp.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Beranda">
+      <img class="logo-img" data-logo-instansi src="assets/logo-dpmptsp.png" alt="Logo DPMPTSP" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <span class="logo" style="display:none">D</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+    <ul id="menu">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="index.html#alur">Alur</a></li>
+      <li><a href="index.html#syarat">Persyaratan</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="status.html">Cek Status</a></li>
+      <li><a href="daftar.html" class="cta">Daftar Magang</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="halaman">
+  <div class="wrap" style="max-width:860px">
+
+    <!-- FORM -->
+    <div class="panel" id="panel-form">
+      <div class="panel-kepala"><h1>Formulir Pendaftaran Magang</h1><p>Isi data dengan benar. Tanda <b>*</b> wajib diisi.</p></div>
+      <div class="panel-isi">
+        <div class="tabs">
+          <button type="button" class="tab aktif" data-tipe="mandiri"><b>Mandiri</b><span>Mendaftar seorang diri</span></button>
+          <button type="button" class="tab" data-tipe="kelompok"><b>Kelompok</b><span>Mendaftar bersama beberapa anggota</span></button>
+        </div>
+
+        <div id="galat" class="alert alert-err hidden"></div>
+
+        <form id="form" novalidate>
+          <fieldset>
+            <legend id="leg-data">Data Pendaftar</legend>
+            <div class="baris">
+              <div class="field"><label>Nama Lengkap <span id="ket-ketua"></span><em>*</em></label><input type="text" name="nama" required></div>
+              <div class="field"><label>Asal Sekolah / Universitas <em>*</em></label><input type="text" name="instansi" required></div>
+            </div>
+            <div class="baris">
+              <div class="field"><label>Jurusan / Program Studi <em>*</em></label><input type="text" name="jurusan" required></div>
+              <div class="field"><label>NIM / NIS <em>*</em></label><input type="text" name="nim" required></div>
+            </div>
+            <div class="baris">
+              <div class="field"><label>Email Aktif <em>*</em></label><input type="email" name="email" required></div>
+              <div class="field"><label>No. WhatsApp <em>*</em></label><input type="tel" name="telp" required placeholder="08xxxxxxxxxx"></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="blok-anggota" class="hidden">
+            <legend>Anggota Kelompok <small style="font-weight:500;color:var(--abu)">(selain ketua)</small></legend>
+            <div id="daftar-anggota"></div>
+            <button type="button" class="btn btn-garis-merah btn-kecil" id="tambah-anggota">+ Tambah Anggota</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Rencana Magang</legend>
+            <div class="alert alert-info" style="margin-bottom:14px"><b>Info Periode Pendaftaran:</b> Pendaftaran dibuka <b>sepanjang tahun</b> menyesuaikan ketersediaan kuota penempatan kantor.</div>
+            <div class="baris">
+              <div class="field"><label>Tanggal Mulai <em>*</em></label><input type="date" name="tglMulai" required></div>
+              <div class="field"><label>Tanggal Selesai <em>*</em></label><input type="date" name="tglSelesai" required></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Dokumen Persyaratan</legend>
+            <p class="petunjuk" style="margin-bottom:12px">Format PDF / JPG / PNG, maksimal <span id="maks">10</span> MB per file.</p>
+            <div id="daftar-berkas"></div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-merah" id="kirim" style="width:100%">Kirim Pendaftaran</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SUKSES -->
+    <div class="panel hidden" id="panel-sukses">
+      <div class="panel-kepala no-print"><h2>Pendaftaran Terkirim</h2></div>
+      <div class="kode-box">
+        <div class="centang no-print">&#10003;</div>
+        <h2 class="no-print" style="color:var(--hijau-tua)">Dokumen berhasil dikirim!</h2>
+        <p class="no-print" style="color:var(--abu)">Salin kode pendaftaran atau cetak bukti pendaftaran di bawah ini untuk lampiran ke kampus/sekolah:</p>
+
+        <!-- AREA KARTU BUKTI PENDAFTARAN (TAMPIL DI LAYAR & SAAT DICETAK / PDF) -->
+        <div class="bukti-cetak" id="bukti-cetak">
+          <div class="bukti-kop">
+            <img data-logo-instansi src="assets/logo-dpmptsp.png" alt="Logo DPMPTSP" onerror="this.style.display='none'">
+            <div>
+              <strong data-nama-instansi>DPMPTSP Kabupaten Banyumas</strong>
+              <span>Bukti Pendaftaran Program Magang / Praktik Kerja Lapangan</span>
+              <small>Jl. Jend. Soedirman No. 540, Tipar, Purwanegara, Kec. Purwokerto Timur, Kab. Banyumas 53116</small>
+            </div>
+          </div>
+          <div class="bukti-kode-bar">
+            <span>KODE PENDAFTARAN</span>
+            <strong id="kode-hasil">-</strong>
+          </div>
+          <dl class="bukti-grid" id="bukti-ringkas"></dl>
+          <div class="bukti-catatan">
+            Simpan bukti pendaftaran ini sebagai tanda terima pengajuan magang secara daring. Pantau status verifikasi melalui halaman <b>Cek Status</b> menggunakan kode pendaftaran di atas.
+          </div>
+        </div>
+
+        <div class="no-print" style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn btn-kuning btn-kecil" id="salin">Salin Kode</button>
+          <button type="button" class="btn btn-hijau btn-kecil" id="cetak-bukti">Cetak / Unduh Bukti Pendaftaran (PDF)</button>
+        </div>
+
+        <div class="peringatan no-print"><b>Penting:</b> Kode ini digunakan untuk mengecek status (menunggu verifikasi, diterima, ditolak, sedang magang, hingga mengunduh sertifikat &amp; surat keterangan selesai magang). Jika lupa menyalin, Anda tetap dapat memulihkannya secara mandiri di menu <b>Cek Status</b> menggunakan Email dan NIM/NIS.</div>
+        <div class="no-print" style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-merah" id="ke-status" href="status.html">Cek Status Sekarang</a>
+          <a class="btn btn-abu" href="index.html">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">&copy; 2026 <span data-nama-instansi></span> &middot; <a href="admin.html" style="opacity:.7">Login Admin</a></div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/daftar.js"></script>
+</body>
+</html>

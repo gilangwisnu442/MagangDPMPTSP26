@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Magang - DPMPTSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="layar-login">
+  <header class="nav">
+    <div class="wrap">
+      <a href="index.html" class="brand" aria-label="Beranda">
+        <img class="logo-img" data-logo-instansi src="assets/logo-dpmptsp.png" alt="Logo DPMPTSP" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="logo" style="display:none">D</span>
+      </a>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="panel login-box">
+      <div class="panel-kepala"><h1>Login Admin</h1><p>Khusus petugas pengelola magang</p></div>
+      <div class="panel-isi">
+        <div id="l-galat" class="alert alert-err hidden"></div>
+        <form id="form-login">
+          <div class="field"><label>Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+          <button class="btn btn-merah" style="width:100%" type="submit" id="l-btn">Masuk</button>
+        </form>
+        <p style="text-align:center;margin-top:14px"><a href="index.html" style="color:var(--abu);font-size:13px">&larr; Kembali ke beranda</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="layar-admin" class="hidden">
+  <header class="admin-bar">
+    <div class="wrap">
+      <div class="brand" aria-label="Beranda">
+        <img class="logo-img" data-logo-instansi src="assets/logo-dpmptsp.png" alt="Logo DPMPTSP" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="logo" style="display:none">D</span>
+        <span>Panel Admin<small data-nama-instansi></small></span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-kuning btn-kecil" id="btn-muat">Muat Ulang</button>
+        <button class="btn btn-garis btn-kecil" id="btn-keluar">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="wrap">
+      <div class="kartu-stat" id="kartu-stat"></div>
+
+      <div class="menu-admin">
+        <button class="tab-a aktif" data-tab="semua">Semua Data</button>
+        <button class="tab-a" data-tab="kotak">Kotak Masuk <span class="jum" id="jum-kotak">0</span></button>
+        <button class="tab-a" data-tab="kelulusan">Unggah Sertifikat &amp; Surat Keluar</button>
+        <span class="spasi"></span>
+        <button class="btn btn-hijau btn-kecil" id="btn-csv">Unduh CSV</button>
+        <button class="btn btn-abu btn-kecil" id="btn-hapus-massal">Bersihkan Riwayat</button>
+      </div>
+
+      <!-- TAB PANEL: DATA PENDAFTAR -->
+      <div id="panel-tabel-admin">
+        <div class="alat">
+          <input type="search" id="cari" placeholder="Cari nama, kode, instansi...">
+          <select id="f-status"></select>
+          <select id="f-tipe"><option value="">Semua jalur</option><option value="mandiri">Mandiri</option><option value="kelompok">Kelompok</option></select>
+        </div>
+
+        <div class="tabel-wrap">
+          <table>
+            <thead><tr><th>Kode</th><th>Nama</th><th>Instansi</th><th>Jalur</th><th>Masuk</th><th>Status</th></tr></thead>
+            <tbody id="isi-tabel"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB PANEL: UNGGAH SERTIFIKAT & SURAT KETERANGAN SELESAI MAGANG -->
+      <div id="panel-kelulusan-admin" class="hidden">
+        <div class="panel">
+          <div class="panel-kepala">
+            <h2>Unggah Sertifikat &amp; Surat Keterangan Keluar Magang</h2>
+            <p>Pilih peserta magang, lalu unggah <b>Sertifikat Magang</b> dan/atau <b>Surat Keterangan Keluar Magang</b> (PDF/JPG/PNG, maks. <span data-maks-mb>10</span> MB).</p>
+          </div>
+          <div class="panel-isi">
+            <div id="kelulusan-galat" class="alert alert-err hidden"></div>
+            <div id="kelulusan-sukses" class="alert alert-ok hidden"></div>
+            <form id="form-kelulusan" novalidate>
+              <div class="field">
+                <label>Pilih Peserta Magang <em>*</em></label>
+                <select id="k-kode" required></select>
+              </div>
+              <div class="baris">
+                <div class="field">
+                  <label>File Sertifikat Magang (PDF / JPG / PNG)</label>
+                  <input type="file" id="k-sertifikat" accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+                <div class="field">
+                  <label>File Surat Keterangan Keluar Magang (PDF / JPG / PNG)</label>
+                  <input type="file" id="k-sks" accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+              </div>
+              <div class="field">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+                  <input type="checkbox" id="k-set-selesai" checked style="width:auto">
+                  Otomatis ubah status peserta menjadi <b>Selesai</b> setelah dokumen diunggah
+                </label>
+              </div>
+              <button type="submit" class="btn btn-hijau" id="k-simpan">Unggah Dokumen Kelulusan</button>
+            </form>
+
+            <h3 class="sub" style="margin-top:26px">Daftar Dokumen Kelulusan Terbit</h3>
+            <div class="tabel-wrap" style="box-shadow:none;border:1px solid var(--garis)">
+              <table>
+                <thead><tr><th>Kode</th><th>Nama Peserta</th><th>Instansi</th><th>Status</th><th>Dokumen Kelulusan</th></tr></thead>
+                <tbody id="tabel-kelulusan"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- DETAIL -->
+<div class="modal hidden" id="modal">
+  <div class="modal-isi">
+    <div class="modal-kepala"><h3 id="m-judul">Detail</h3><button class="tutup" id="m-tutup">&times;</button></div>
+    <div class="modal-badan" id="m-badan"></div>
+  </div>
+</div>
+
+
+<!-- PRATINJAU DOKUMEN LANGSUNG (TANPA DOWNLOAD) -->
+<div class="modal hidden" id="modal-dokumen" style="z-index:120">
+  <div class="modal-isi" style="width:min(960px,100%)">
+    <div class="modal-kepala">
+      <h3 id="md-judul">Pratinjau Dokumen</h3>
+      <div style="display:flex;align-items:center;gap:10px">
+        <a id="md-tab-baru" href="#" target="_blank" rel="noopener" class="btn btn-kuning btn-kecil">Buka di Tab Baru</a>
+        <button class="tutup" id="md-tutup" aria-label="Tutup">&times;</button>
+      </div>
+    </div>
+    <div class="modal-badan" id="md-badan" style="padding:16px;background:#F3EEEE">
+      <div id="md-viewer" style="width:100%;height:74vh;background:#fff;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

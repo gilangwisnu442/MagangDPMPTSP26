@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Status Magang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="logo">D</span><span>DPMPTSP<small data-nama-instansi>Magang</small></span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <ul id="menu">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="status.html" class="aktif">Cek Status</a></li>
+      <li><a href="daftar.html" class="cta">Daftar Magang</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="halaman">
+  <div class="wrap" style="max-width:760px">
+    <div id="demo-banner" class="alert alert-info hidden">⚙️ <b>Mode demo:</b> data hanya tersimpan di browser ini.</div>
+
+    <div class="panel">
+      <div class="panel-kepala"><h1>Cek Status Pendaftaran</h1><p>Masukkan kode pendaftaran yang kamu terima setelah mengirim dokumen.</p></div>
+      <div class="panel-isi">
+        <form id="form-kode" style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="kode" placeholder="Contoh: MGN-2610-AB3XK" style="flex:1;min-width:220px;text-transform:uppercase;letter-spacing:1px;font-weight:700" autocomplete="off">
+          <button class="btn btn-merah" type="submit" id="cari">Cek Status</button>
+        </form>
+        <div id="galat" class="alert alert-err hidden" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="hasil" style="margin-top:22px">
+      <div class="panel-isi">
+        <div class="hasil-status">
+          <small style="color:var(--abu);font-weight:700">KODE <span id="h-kode"></span></small>
+          <div class="besar" id="h-badge"></div>
+          <p id="h-arti" style="color:var(--abu);max-width:520px;margin:6px auto 0"></p>
+        </div>
+
+        <div id="blok-perbaikan" class="kotak-perbaikan hidden">
+          <h3>Admin meminta perbaikan</h3>
+          <p style="font-size:14px;margin-bottom:12px">Unggah dokumen yang diperbaiki (cukup yang perlu diganti) lalu kirim.</p>
+          <form id="form-perbaikan" novalidate>
+            <div class="field"><label>Jenis dokumen yang diperbarui</label><select id="p-jenis"></select></div>
+            <div class="field"><label>File baru</label><input type="file" id="p-file" accept=".pdf,.jpg,.jpeg,.png"></div>
+            <div class="field"><label>Pesan untuk admin (opsional)</label><textarea id="p-pesan" placeholder="Contoh: Surat pengantar sudah ditandatangani, mohon dicek kembali."></textarea></div>
+            <div id="p-galat" class="alert alert-err hidden"></div>
+            <button class="btn btn-hijau" type="submit" id="p-kirim">Kirim Perbaikan</button>
+          </form>
+        </div>
+
+        <h3 class="sub">Ringkasan Pendaftaran</h3>
+        <dl class="ringkas" id="h-ringkas"></dl>
+
+        <h3 class="sub">Dokumen Terkirim</h3>
+        <ul class="dok-list" id="h-dok"></ul>
+
+        <h3 class="sub">Riwayat Pesan</h3>
+        <ul class="timeline" id="h-pesan"></ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 <span data-nama-instansi></span></div></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/status.js"></script>
+</body>
+</html>
